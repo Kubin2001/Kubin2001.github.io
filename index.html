@@ -3,45 +3,106 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="portfolio.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <title>Projekty</title>
+    <title>Portfolio — Select Language</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #2c2c2c;
+            color: antiquewhite;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        h1 {
+            font-size: 32px;
+            color: tomato;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+        p {
+            color: #ccc;
+            margin-bottom: 40px;
+            font-size: 16px;
+            text-align: center;
+        }
+        .lang-grid {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .lang-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 200px;
+            height: 170px;
+            background-color: #363636;
+            border: 2px solid #4a4a4a;
+            border-radius: 12px;
+            text-decoration: none;
+            color: antiquewhite;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+        }
+        .lang-card:hover {
+            transform: translateY(-5px);
+            border-color: tomato;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+        }
+        .flag {
+            width: 84px;
+            height: 56px;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+        }
+        .lang-label {
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+    </style>
 </head>
-
 <body>
-  <a class="GitHubIcon" href="https://github.com/Kubin2001" target="_blank">
-        <i class="fab fa-github fa-2x"></i>
-  </a>
 
-  <div class="LangName">
-    <a class="Lang">C++</a>
-  </div>
+    <h1>Portfolio</h1>
+    <p>Wybierz język / Select language</p>
 
-  <div class="ButtonsContainer">
-    <a class="Button1" href="framework.html" target="_self"></a>
-    <a class="Button2" href="zombia.html" target="_self"></a>
-    <a class="Button3" href="gryAlkoholowe.html" target="_self"></a>
-  </div>
+    <div class="lang-grid">
+        <a class="lang-card" href="pl.html">
+            <svg class="flag" viewBox="0 0 640 480" xmlns="http://www.w3.org/2000/svg">
+                <rect width="640" height="240" fill="#ffffff"/>
+                <rect y="240" width="640" height="240" fill="#dc143c"/>
+            </svg>
+            <span class="lang-label">Polski</span>
+        </a>
 
-  <div class="SubButtonsContainer">
-    <a class="SubButton1" href="framework.html" target="_self">Framework C++</a>
-    <a class="SubButton2" href="zombia.html" target="_self">Colony Sim</a>
-    <a class="SubButton3" href="gryAlkoholowe.html" target="_self">Gry Alkoholowe</a>
-  </div>
-
-  <div class="LangName">
-    <a class="Lang">Java</a>
-  </div>
-
-  <div class="ButtonsContainerR2">
-    <a class="Button1R2" href="https://www.spigotmc.org/resources/%E2%AD%90tdailyrewards-advanced-daily-rewards-minecraft-plugin%E2%AD%90.130719/" target="_blank"></a>
-    <a class="Button2R2" href="https://www.spigotmc.org/resources/%E2%AD%90proximitytrade-safe-secure-local-trading-%E2%AD%90.132958/" target="_blank"></a>
-  </div>
-
-  <div class="SubButtonsContainerR2">
-    <a class="SubButton1R2" href="https://www.spigotmc.org/resources/%E2%AD%90tdailyrewards-advanced-daily-rewards-minecraft-plugin%E2%AD%90.130719/" target="_blank">TDailyRewards</a>
-    <a class="SubButton2R2" href="https://www.spigotmc.org/resources/%E2%AD%90proximitytrade-safe-secure-local-trading-%E2%AD%90.132958/" target="_blank">ProximityTrade</a>
-  </div>
+        <a class="lang-card" href="en.html">
+            <svg class="flag" viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg">
+                <clipPath id="s"><path d="M0,0 v30 h60 v-30 z"/></clipPath>
+                <clipPath id="t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath>
+                <g clip-path="url(#s)">
+                    <path d="M0,0 v30 h60 v-30 z" fill="#012169"/>
+                    <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/>
+                    <path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t)" stroke="#C8102E" stroke-width="4"/>
+                    <path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/>
+                    <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/>
+                </g>
+            </svg>
+            <span class="lang-label">English</span>
+        </a>
+    </div>
 
 </body>
 </html>

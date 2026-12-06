@@ -3,43 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Framework C++</title>
+    <title>Framework C++23 / OpenGL 3.3</title>
     <style>
         body {
-            font-family: sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: #2c2c2c;
             color: antiquewhite;
             line-height: 1.6;
             margin: 0;
-            padding: 40px 10vw;
+            padding: 40px 8vw;
         }
         .container {
-            max-width: 1000px;
+            max-width: 960px;
             margin: 0 auto;
         }
-        h2 {
+        h1 {
             text-align: center;
-            font-size: 28px;
+            font-size: 34px;
             color: tomato;
-            margin-top: 60px;
-            margin-bottom: 30px;
-            border-bottom: 2px solid tomato;
-            padding-bottom: 10px;
-        }
-        h3 {
-            color: tomato;
-            margin-top: 40px;
-            font-size: 22px;
-        }
-        h4 {
-            color: #ff9e8a;
             margin-bottom: 10px;
         }
+        h2 {
+            font-size: 24px;
+            color: tomato;
+            margin-top: 50px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid tomato;
+            padding-bottom: 8px;
+        }
+        h3 {
+            color: #ff9e8a;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            font-size: 19px;
+        }
         p {
-            margin-bottom: 15px;
+            margin-bottom: 14px;
         }
         ul {
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             padding-left: 20px;
         }
         li {
@@ -48,13 +50,108 @@
         strong {
             color: white;
         }
-        img {
+        code {
+            background-color: #1e1e1e;
+            color: #ff9e8a;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.92em;
+        }
+        .links {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+        .links a {
+            color: tomato;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0 10px;
+        }
+        .links a:hover {
+            text-decoration: underline;
+        }
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        .badge {
+            background-color: #3a3a3a;
+            border: 1px solid tomato;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        .summary-box {
+            background-color: #363636;
+            border-left: 4px solid tomato;
+            padding: 18px 22px;
+            border-radius: 6px;
+            margin-bottom: 30px;
+        }
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin: 25px 0 35px;
+        }
+        .metric-card {
+            background-color: #363636;
+            padding: 18px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .metric-value {
+            font-size: 26px;
+            font-weight: bold;
+            color: tomato;
+            display: block;
+        }
+        .metric-label {
+            font-size: 14px;
+            color: #ddd;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0 30px;
+            background-color: #363636;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #4a4a4a;
+        }
+        th {
+            background-color: #222;
+            color: tomato;
+        }
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-top: 20px;
+        }
+        .tool-card {
+            background-color: #363636;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .tool-card img {
             max-width: 100%;
             height: auto;
             display: block;
-            margin: 30px auto;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            margin: 15px auto 0;
+            border-radius: 6px;
         }
     </style>
 </head>
@@ -62,210 +159,117 @@
 
 <div class="container">
 
-    <h2>Framework C++</h2>
+    <h1>Framework C++23 do aplikacji 2D</h1>
 
-    <div style="text-align: center; margin-bottom: 30px; font-size: 18px;">
-        Kod źródłowy: 
-        <a class="Github" href="https://github.com/Kubin2001/OpenGlFrameWork" target="_blank" style="color: tomato; text-decoration: none; font-weight: bold; margin-left: 5px;">
-            <i class="fab fa-github"></i> GitHub
-        </a>
+    <div class="links">
+        <a href="https://github.com/Kubin2001/OpenGlFrameWork" target="_blank">GitHub (Kod źródłowy)</a>
     </div>
-    <p>Jest to w uproszczeniu zestaw klas oraz miniprogramów, które razem tworzą bibliotekę C++</p>
 
-    <p><strong>Elementy biblioteki:</strong></p>
-    <ul>
-        <li>Wydajny Batch-Renderer 2D obsługujący kilkanaście funkcji renderowania</li>
-        <li>Klasa obsługująca interfejs użytkownika nastawiona na efektywność i konfigurowalność</li>
-        <li>Klasa zarządzająca teksturami pozwalająca na dynamiczne przeładowania w czasie trwania programu</li>
-        <li>Klasa zarządzająca dźwiękami, również obsługująca dynamiczne przeładowanie, dźwięki stereo oraz dźwięki odległościowe</li>
-        <li>Graficzny konfigurowalny eksplorator plików</li>
-        <li>Graficzny program do tworzenia ścieżek dla SI</li>
-        <li>Dynamiczne tworzenie czcionek z plików ttf oraz wczytywanie już wcześniej zdefiniowanych czcionek w tym opcjonalnie poprzez skanowanie tekstury bez gotowych wymiarów glifów</li>
-        <li>Klasa zarządzająca scenami (Tworzenie, przełączanie, resetowanie)</li>
-        <li>Biblioteka Geometryczna/AABB</li>
-        <li>Klasa ułatwiająca zarządzanie mapą podzieloną na chunki</li>
-        <li>Wiele pomniejszych funkcji pomocniczych, jak kamera, otrzymywanie koordynatów myszy itd.</li>
-    </ul>
+    <div class="badges">
+        <span class="badge">C++23</span>
+        <span class="badge">OpenGL 3.3 / GLSL</span>
+        <span class="badge">SDL2</span>
+        <span class="badge">GLAD &amp; GLM</span>
+        <span class="badge">nlohmann/json</span>
+        <span class="badge">Wielowątkowość</span>
+    </div>
 
-    <p>Poszczególne elementy są szczegółowo opisane poniżej.</p>
+    <div class="summary-box">
+        <p style="margin: 0;">
+            Autorski, wieloplatformowy framework 2D w <strong>C++23</strong>, stanowiący pomost między surowymi bibliotekami graficznymi a ciężkimi silnikami komercyjnymi. Łączy ergonomiczne, obiektowe API z niskopoziomową optymalizacją potoku renderującego (<strong>OpenGL 3.3</strong>, instancing, podejście data-oriented) oraz wbudowanymi systemami UI, scen, zasobów i narzędziami deweloperskimi.
+        </p>
+    </div>
 
-    <h2>Architektura Renderera</h2>
-    <p>Silnik renderujący wykorzystujący technikę grupowania poleceń do karty graficznej w większe paczki.</p>
-    <p>W ogólności pozwala on na renderowanie w 3 trybach:</p>
-    <ul>
-        <li>Tryb płaski</li>
-        <li>Tryb standardowy</li>
-        <li>Tryb Unifikowany</li>
-    </ul>
+    <div class="metrics">
+        <div class="metric-card">
+            <span class="metric-value">Szybszy od SDL2/Raylib</span>
+            <span class="metric-label">wydajny instancing i operacje niskopoziomowe</span>
+        </div>
+        <div class="metric-card">
+            <span class="metric-value">~500 FPS</span>
+            <span class="metric-label">w grze <em>Zombia</em> przy ok. 10 000 obiektów i mapie 90 tys. pól</span>
+        </div>
+        <div class="metric-card">
+            <span class="metric-value">~40x szybciej</span>
+            <span class="metric-label">logowanie zdarzeń na głównym wątku dzięki asynchronicznemu loggerowi</span>
+        </div>
+    </div>
 
-    <h3>Tryb Płaski</h3>
-    <p>Ten tryb renderuje tylko i wyłącznie teksturowane prostokąty wtkorzystuje on maksymalnie technikę batchowania</p>
-    
-    <h4>Zalety trybu płaskiego</h4>
+    <h2>Architektura i kluczowe decyzje inżynierskie</h2>
+    <p>System zaprojektowano warstwowo (prymitywy &rarr; renderer &rarr; menedżery zasobów &rarr; UI / sceny &rarr; narzędzia), minimalizując sprzężenie między modułami:</p>
     <ul>
-        <li>Zdecydowanie najwyższa wydajność renderowania</li>
-    </ul>
-    
-    <h4>Wady trybu płaskiego</h4>
-    <ul>
-        <li>Wymóg operowania dodatkowymi funkcjami jak FlatSetUp i Present</li>
-        <li>Nie branie pod uwagę kolejności przesłanaiania</li>
-        <li>Ograniczenie tylko do jednej funkcji renderowania</li>
-        <li>Wymóg każdorazowago wywoływania funkcji SetUP przy dynamicznym wczytywaniu tekstur</li>
-    </ul>
-    
-    <h4>Użyteczność</h4>
-    <ul>
-        <li>Tile Mapy</li>
-        <li>Struktury gdzie przesłanianie jest nieistotne</li>
+        <li><strong>Lekkie prymitywy bez narzutu pamięciowego:</strong> własne struktury (<code>MT::Rect</code>, <code>MT::RectF</code>, <code>MT::CompositeRect</code>, <code>MT::Color</code>) z kolizją AABB, izolujące kod od typów SDL2 i unikające ciężkiej hierarchii dziedziczenia.</li>
+        <li><strong>Hermetyzacja API + optymalizacja ścieżek krytycznych:</strong> obiektowy interfejs w warstwie użytkownika oraz ręczne zarządzanie buforami wierzchołków (arytmetyka wskaźników na prealokowanej tablicy, culling AABB na CPU) w rendererze.</li>
+        <li><strong>Bezpieczeństwo pamięci (RAII):</strong> zarządzanie czasem życia scen i zasobów przez <code>std::unique_ptr</code> oraz tablice mieszające <code>std::unordered_map</code>.</li>
     </ul>
 
-    <h3>Tryb Standardowy</h3>
-    <p>Typowy przypadek użycia renderera daje nieograniczony dostęp do wszystkich jego funkcji</p>
-    
-    <h4>Zalety trybu standardowego</h4>
+    <h2>Renderer OpenGL 3.3 (3 tryby pracy)</h2>
+    <p>Wszystkie tryby wykorzystują grupowanie wywołań (<em>batching</em>), instancjonowanie (<code>glDrawArraysInstanced</code>), obsługę kanału alfa, przycinanie (<em>clipping</em>) oraz automatyczny frustum/viewport culling.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Tryb</th>
+                <th>Zasada działania</th>
+                <th>Zastosowanie i kompromis</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Standardowy</strong></td>
+                <td>17 dedykowanych funkcji z osobnymi shaderami i VAO; maksymalna kompresja danych wierzchołków.</td>
+                <td>Najwyższa wydajność przy jednorodnych wywołaniach. Kosztowne przełączanie shaderów przy mieszanych scenach.</td>
+            </tr>
+            <tr>
+                <td><strong>Uniwersalny (UPR)</strong></td>
+                <td>Jeden zunifikowany shader i wspólne VAO dla wszystkich operacji (identyfikator trybu w buforze).</td>
+                <td>Eliminuje narzut zmiany programu OpenGL (wygrywa ze standardowym już przy zmianie częstszej niż 1 na 500 wywołań) kosztem większej paczki danych.</td>
+            </tr>
+            <tr>
+                <td><strong>Płaski (FlatDraw)</strong></td>
+                <td>Grupowanie wywołań w osobnych buforach per tekstura przed wysłaniem na GPU.</td>
+                <td>Idealny do dużych map kafelkowych (brak zrzutów bufora przy zmianie tekstury). Nie zachowuje kolejności przesłaniania.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Główne podsystemy</h2>
+
+    <h3>Interfejs użytkownika (Data-Driven UI)</h3>
     <ul>
-        <li>Wysoka wydajność przy sporadycznym zmienianiu funkcji renderujących</li>
-        <li>Najwyższa wydajność przy rysowaniu nieteksturowych kwadratów</li>
-    </ul>
-    
-    <h4>Wady trybu standardowego</h4>
-    <ul>
-        <li>Ogromne spadki wydajności przy częstych zmianach funkcji renderujących wynikające ze zmiany aktualnie używanego shadera</li>
-    </ul>
-    
-    <h4>Użyteczność</h4>
-    <ul>
-        <li>Wszystkie aspekty grafiki 2D gdzie zestaw spritów nie wymaga częstego przełączania funkcji renderujących</li>
+        <li><strong>5 typów kontrolek:</strong> <code>Label</code>, <code>ClickBox</code>, <code>TextBox</code>, <code>PopUpBox</code> (automatyczne usuwanie po czasie życia) i <code>Slider</code>, wspierane przez kontenery grupujące (<code>UIList</code>, <code>UISection</code>, <code>TagUISection</code>).</li>
+        <li><strong>Brak narzutu RTTI:</strong> własne rzutowanie oparte na polu <code>enum CastType</code> zamiast <code>dynamic_cast</code>.</li>
+        <li><strong>100 warstw głębi (Z-Order) i maskowanie:</strong> obsługa kolejności rysowania, blokowania propagacji kliknięć (iteracja wsteczna) oraz <em>clip testu</em> na poziomie warstw.</li>
+        <li><strong>Serializacja JSON i atlasy czcionek:</strong> zapis/odczyt układów UI w JSON oraz dynamiczne generowanie atlasów glifów z plików <code>.ttf</code> (<code>SDL_ttf</code>) renderowanych w jednym batchu.</li>
     </ul>
 
-    <h3>Tryb Unifikowany</h3>
-    <p>Używa jednego wielkiego shadera do renderowania każdej istniejącej funkcji</p>
-    
-    <h4>Zalety trybu unifikowanego</h4>
+    <h3>Menedżery zasobów, scen i logowania</h3>
     <ul>
-        <li>Zerowe opóźnienie przy zmianie funkcji renderującej</li>
-        <li>Stabilne i przewidywalne czasy renderowania</li>
-    </ul>
-    
-    <h4>Wady trybu unifikowanego</h4>
-    <ul>
-        <li>Narzut ilości renderowanych wierzchołków dla wielu funkcji przewyższający faktyczną ich potrzebę</li>
-    </ul>
-    
-    <h4>Użyteczność</h4>
-    <ul>
-        <li>W stabilnym programie gdzie stabilność jest ważniejsza od agresywnych optymalizacji</li>
+        <li><strong><code>TexMan</code> i <code>SoundMan</code>:</strong> globalny dostęp do zasobów, rekurencyjne wczytywanie katalogów (<em>Deep Load</em>), hot-reload z dysku, tekstura zastępcza (szachownica przy brakującym kluczu), <strong>dynamiczne generowanie atlasów tekstur</strong> oraz obsługa dźwięku przestrzennego 2D (<em>Stereo Panning</em>) i strumieniowania muzyki.</li>
+        <li><strong><code>SceneMan</code>:</strong> ustandaryzowany cykl życia sceny (<code>Init</code>, <code>LogicUpdate</code>, <code>FrameUpdate</code>, <code>Input</code>, <code>Render</code>, <code>Clear</code>), automatyczne zwalnianie pamięci przy przełączaniu oraz typowany kontener <code>SharedData</code> do wymiany danych między scenami.</li>
+        <li><strong>Asynchroniczny Logger:</strong> wielowątkowa kolejka komunikatów (5 poziomów ważności, natychmiastowy zapis błędów krytycznych, przełączanie konsola/plik zależnie od konfiguracji Debug/Release).</li>
     </ul>
 
-    <h3>Funkcje Renderujące</h3>
-    <p>Wszystkie Funkcje wspierają kanał alpha. Każda z tych funkcji ma uniwersalny odpowiednik:</p>
-    <ul>
-        <li>Renderowanie kolorowego prostokątu</li>
-        <li>Renderowanie kolorowego rotowanego prostokątu</li>
-        <li>Rysowanie linii od dowolnej grubości i kolorze od punktu a do punktu b</li>
-        <li>Renderowanie teksturowanego prostokątu</li>
-        <li>Renderowanie teksturowanego rotowanego prostokątu</li>
-        <li>Renderowanie części tekstury prostokątu</li>
-        <li>Renderowanie rotowanej teksturowanej części teksturytektury prostokątu</li>
-        <li>Renderowanie kolorowego koła</li>
-        <li>Renderowanie teksturowanego koła</li>
-        <li>Renderowanie kolorowego prostokątu z zaokrąglonymi rogami</li>
-        <li>Renderowanie teksturowanego prostokątu z zaokrąglonymi rogami</li>
-        <li>Renderowanie tekstury lub jej części z nałożonym filtrem koloru</li>
-        <li>Renderowanie tekstury lub jej części z drugą teksturą jako maską</li>
-        <li>Renderowanie obwódki/granicy wokół prostokątu zaokrąglonej lub ostrej</li>
-    </ul>
+    <h2>Zintegrowane narzędzia graficzne</h2>
+    <p>Niezależne narzędzia działające w osobnych oknach (wielokontekstowość OpenGL przez klasę <code>ContextGuard</code>), zbudowane w całości na własnym systemie UI:</p>
 
-    <h3>Dodatkowe funkcje</h3>
-    <ul>
-        <li>Clipping (Rysowanie tylko na części ekranu)</li>
-        <li>Zmienianie aktualnego rozmiaru rysowania (Dostosowywanie się do zmieniającego się rozmiaru okna)</li>
-    </ul>
+    <div class="tools-grid">
+        <div class="tool-card">
+            <h3 style="margin-top: 0;">Eksplorator plików</h3>
+            <p>Wieloplatformowa alternatywa dla natywnych okien dialogowych oparta na <code>&lt;filesystem&gt;</code> (C++17). Obsługuje filtrowanie rozszerzeń oraz mapowanie własnych ikon z pliku <code>.csv</code>.</p>
+            <img src="Photos/fileExplorer.png" alt="Eksplorator Plików">
+        </div>
+        <div class="tool-card">
+            <h3 style="margin-top: 0;">Kreator ścieżek (Path Maker)</h3>
+            <p>Wizualne wyrysowywanie tras patrolowania myszą jako wektorów przemieszczeń względnych z automatyczną kompresją pustych klatek i eksportem do <code>.txt</code>, <code>.csv</code> oraz <code>.bin</code>.</p>
+            <img src="Photos/pathMaker.png" alt="Kreator Ścieżek">
+        </div>
+    </div>
 
-    <h2>Interfejs Użytkownika</h2>
-    <p>Moduł zarządzający hierarchią elementów graficznych (UI), na który składa się pięć głównych typów kontrolek:</p>
+    <h2>Weryfikacja praktyczna</h2>
     <ul>
-        <li><strong>Button:</strong> Klasa bazowa i element pasywny (wyświetlający tło i tekst)</li>
-        <li><strong>Click Box:</strong> Element interaktywny rejestrujący zdarzenia wejścia (kliknięcia)</li>
-        <li><strong>Text Box:</strong> Pole edycyjne przyjmujące wejście tekstowe od użytkownika.</li>
-        <li><strong>Pop Up Box:</strong> Element tymczasowy z odgórnie ograniczonym czasem życia</li>
-        <li><strong>Slider:</strong> Suwak pozwalający na manipulację wartością w wyznaczonych granicach osi X lub Y.</li>
-    </ul>
-
-    <p>Każdy z przycisków dziedziczy bazowe cechy od zwykłego przyciku wszystkie są modyfikowalne w dowolnym momencie działania programu są to kolejno:</p>
-    <ul>
-        <li><strong>Identyfikator:</strong> Unikalna nazwa instancji zapobiegająca duplikatom.</li>
-        <li><strong>Geometria i Stan:</strong> Wymiary, widoczność (flaga ukrycia) oraz typ krawędzi (ostre/zaokrąglone).</li>
-        <li><strong>Kolor tła lub tekstura</strong>, a także obecność, grubość i kolor obramowania.</li>
-        <li><strong>Typografia:</strong> Wyświetlany tekst, rodzaj czcionki, wyrównanie (środek/lewo/prawo), interlinia oraz korekta przesunięcia tekstu (offset X/Y)</li>
-        <li><strong>Interakcja:</strong> Filtr koloru oraz efekt dźwiękowy aktywowany przy kolizji kursora z elementem (Hover/Click).</li>
-    </ul>
-
-    <p>Dodatkowo każdy przycisk dziedziczący posiada kilka swoim unikalnych modyfikowalnych cech.</p>
-    <p>Sam interfejs użytkownika pozwala również na kilka ustawień globalnych jak:</p>
-    <ul>
-        <li><strong>System warstw (Z-Order)</strong></li>
-        <li><strong>Konsumpcja zdarzeń (Input Blocking):</strong> Blokowanie propagacji kliknięcia do elementów znajdujących się pod najwyżej renderowaną kontrolką.</li>
-        <li><strong>Wyzwalanie akcji (Trigger Mode):</strong> Możliwość zmiany rejestrowania kliknięcia z wciśnięcia (OnPress) na zwolnienie przycisku myszy (OnRelease).</li>
-    </ul>
-
-    <p>Aby zoptymalizować zarządzanie układem kontrolek, zaimplementowano trzy struktury pomocnicze:</p>
-    <ul>
-        <li>Lista szablonowa elementów pozwalająca na zdefiniowanie elementu nadrzędnego i rozwijanie listy elementów podrzędnych.</li>
-        <li>Sekcja Interfejsu: Kontener grupujący małe zbiory elementów ułatwiający zarządzanie ich widocznością.</li>
-        <li>Sekcja Tagowana: System zarządzania rozbudowanymi grupami elementów za pomocą tagów.</li>
-    </ul>
-
-    <h2>Menedżer Zasobów Graficznych</h2>
-    <p>Klasa przechowująca i zarządzająca wszystkimi wczytanymi teksturami jak i ich usuwaniem i wczytywaniem przechowuje wszystkie tekstury w tablicy hashującej (C++ unordered_map).</p>
-    <p>Pojedynczy obiekt tekstury zawiera:</p>
-    <ul>
-        <li>Wymiary w pikselach oryginalnego obrazu z którego została stworzona</li>
-        <li>Dodatkowy filtr przezroczytosci (kanał alpha)</li>
-        <li>Unikalne ukryte id tekstury niedostępne dla użytkownika wykorzystywane w renderowaniu</li>
-        <li>Unikalne id batchowania do płaskiego renderowania</li>
-        <li>Datę ostatniej modyfikacji na dysku</li>
-    </ul>
-    <p>Poza zarządzaniem tekstur ta klasa pozwala również na dynamiczne przeładowywanie tekstur z opcjonalnym usuwaniem już nieistniejących tekstur, wczytywaniem nowych oraz aktualizacją stanu aktualnych. Możliwe jest również podzielenie jednej tekstury na kilka pomniejszych.</p>
-
-    <h2>Menedżer Dźwięków</h2>
-    <p>Posiada dokładnie te same użyteczności co klasa zarządzajaca teksturami (Poza dzieleniem) z tym że wspiera on również granie dźwięków środowikowych i kanały stereo.</p>
-
-    <h2>Menedżer Scen</h2>
-    <p>Pozwala w uproszczeniu na przełączanie się pomiędzy odrębnymi częściami aplikacji lub gry każda scena dziedziczy interfejs po bazowej scenie i wymusza implementację własnych funkcji czyli:</p>
-    <ul>
-        <li><strong>Init:</strong> Alokacja i inicjalizacja zasobów startowych</li>
-        <li><strong>Logic Update:</strong> Aktualizacja mechaniki (AI, fizyka) w stałym kroku czasowym</li>
-        <li><strong>Frame Update:</strong> Przygotowanie danych do renderowania</li>
-        <li><strong>Input:</strong> Przetwarzanie i dystrybucja zdarzeń wejściowych</li>
-        <li><strong>Render:</strong> Przekazywanie danych do renderera</li>
-        <li><strong>Clear:</strong> Dealokacja i czyszczenie pamięci przed opuszczeniem sceny</li>
-    </ul>
-    <p>Przełączenie się pomiędzy scenami automatycznie resetuje porzuconą scenę.</p>
-    <p>Dodatkowo istnieje możliwość przechowywania zmiennych wystepujących pomiędzy scenami na zasadzie dynamicznego typu danych oznacza to że można przenosić pomiędzy zmianą sceny każdy możliwy typ danych.</p>
-
-    <h2>Eksplorator plików</h2>
-    <img src="Photos/fileExplorer.png" alt="Przykład Eksploratora Plików">
-    <p>Prosty graficzny eksplorator plików służący w zasadzie tylko i wyłącznie do pobrania ścieżki, która jest następnie zwracana jako string.</p>
-    <p><strong>Wspiera on dodatkowo:</strong></p>
-    <ul>
-        <li>Odfiltrowywanie niechcianych typów plików np .jpg, .exe</li>
-        <li>Ustawianie prędkości przewijania</li>
-        <li>Zdefiniowanie własnych tekstur dla danego typu plików</li>
-        <li>Ustawienie własnej wielkości okna</li>
-    </ul>
-
-    <h2>Kreator ścieżek</h2>
-    <img src="Photos/pathMaker.png" alt="Przykład Kreatora Ścieżek">
-    <p>Graficzne narzędzie tworzące ścieżki do użycia np. w ruchach elementów w grze, gdzie ścieżki nie da się obliczyć matematycznie.</p>
-    <p><strong>Wspiera on dodatkowo:</strong></p>
-    <ul>
-        <li>Kompresję punktu startowego i końcowego, gdy pojawia się w nich ciąg pustych punktów</li>
-        <li>Ustawienie, w ilu klatkach ma rysować się ścieżka</li>
-        <li>Kompresję punktów niezmieniających położenia ścieżki</li>
-        <li>Zapis i odczyt w formatach txt, csv, bin</li>
-        <li>Ustawienie własnej wielkości okna</li>
+        <li><strong>Zombia (Colony Sim):</strong> gra survivalowa z mapą 90 000 pól, wielowątkowym algorytmem A* i rozbudowanym interfejsem (dostępna jako prototyp na itch.io) — główny poligon testowy dla trybów UPR, FlatDraw i systemu warstw UI.</li>
+        <li><strong>Gry alkoholowe:</strong> zestaw 6 minigier badających czas reakcji i precyzję, wykorzystujący menedżer scen oraz zapis wyników do analizy.</li>
     </ul>
 
 </div>

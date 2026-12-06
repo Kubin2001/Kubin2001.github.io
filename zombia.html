@@ -3,43 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Colony Sim - Zombia</title>
+    <title>Zombia — Colony Sim 2D (C++23)</title>
     <style>
         body {
-            font-family: sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: #2c2c2c;
             color: antiquewhite;
             line-height: 1.6;
             margin: 0;
-            padding: 40px 10vw;
+            padding: 40px 8vw;
         }
         .container {
-            max-width: 1000px;
+            max-width: 960px;
             margin: 0 auto;
         }
-        h2 {
+        h1 {
             text-align: center;
-            font-size: 28px;
+            font-size: 34px;
             color: tomato;
-            margin-top: 60px;
-            margin-bottom: 30px;
-            border-bottom: 2px solid tomato;
-            padding-bottom: 10px;
-        }
-        h3 {
-            color: tomato;
-            margin-top: 40px;
-            font-size: 22px;
-        }
-        h4 {
-            color: #ff9e8a;
             margin-bottom: 10px;
         }
+        h2 {
+            font-size: 24px;
+            color: tomato;
+            margin-top: 50px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid tomato;
+            padding-bottom: 8px;
+        }
+        h3 {
+            color: #ff9e8a;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            font-size: 19px;
+        }
         p {
-            margin-bottom: 15px;
+            margin-bottom: 14px;
         }
         ul {
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             padding-left: 20px;
         }
         li {
@@ -48,11 +50,88 @@
         strong {
             color: white;
         }
-        img {
+        code {
+            background-color: #1e1e1e;
+            color: #ff9e8a;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.92em;
+        }
+        .links {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+        .links a {
+            color: tomato;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0 10px;
+        }
+        .links a:hover {
+            text-decoration: underline;
+        }
+        .links span {
+            color: #aaa;
+            font-size: 14px;
+        }
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        .badge {
+            background-color: #3a3a3a;
+            border: 1px solid tomato;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        .summary-box {
+            background-color: #363636;
+            border-left: 4px solid tomato;
+            padding: 18px 22px;
+            border-radius: 6px;
+            margin-bottom: 30px;
+        }
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin: 25px 0 35px;
+        }
+        .metric-card {
+            background-color: #363636;
+            padding: 18px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .metric-value {
+            font-size: 26px;
+            font-weight: bold;
+            color: tomato;
+            display: block;
+        }
+        .metric-label {
+            font-size: 14px;
+            color: #ddd;
+        }
+        .gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            margin-top: 20px;
+        }
+        .gallery img {
             max-width: 100%;
             height: auto;
             display: block;
-            margin: 30px auto;
+            margin: 0 auto;
             border-radius: 10px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.5);
         }
@@ -62,29 +141,65 @@
 
 <div class="container">
 
-    <h2>Colony Sim</h2>
+    <h1>Zombia — Colony Sim 2D</h1>
 
-    <p>Gra podobna do Rimworld polegająca na budowaniu bazy w świecie apokalipsy zombie.</p>
+    <div class="links">
+        <a href="https://kubin2001.itch.io/zombia" target="_blank">itch.io (Wersja grywalna)</a>
+        <span>(kod zamknięty)</span>
+    </div>
 
-    <h3>Główne Aspekty</h3>
+    <div class="badges">
+        <span class="badge">C++23</span>
+        <span class="badge">Autorski Framework (OpenGL 3.3)</span>
+        <span class="badge">Wielowątkowość</span>
+        <span class="badge">Weighted A*</span>
+        <span class="badge">FastNoiseLite</span>
+        <span class="badge">JSON (Data-Driven)</span>
+    </div>
+
+    <div class="summary-box">
+        <p style="margin: 0;">
+            Rozbudowany symulator kolonii 2D w realiach apokalipsy zombie (inspirowany <em>RimWorld</em> oraz <em>Project Zomboid</em>), napisany w <strong>C++23</strong> w oparciu o mój autorski framework graficzny. Projekt o skali ok. <strong>50 000 linii kodu</strong>, zaprojektowany z naciskiem na wydajność symulacji tysięcy aktywnych jednostek, obiektową architekturę oraz pełną modowalność danych.
+        </p>
+    </div>
+
+    <div class="metrics">
+        <div class="metric-card">
+            <span class="metric-value">~50 000 LOC</span>
+            <span class="metric-label">skala projektu w C++23 o modułowej architekturze obiektowej</span>
+        </div>
+        <div class="metric-card">
+            <span class="metric-value">90 000 pól</span>
+            <span class="metric-label">proceduralna mapa (400 regionów) generowana z <code>FastNoiseLite</code></span>
+        </div>
+        <div class="metric-card">
+            <span class="metric-value">~500 FPS</span>
+            <span class="metric-label">przy ok. 10 000 aktywnych zombie dzięki trybom FlatDraw i UPR</span>
+        </div>
+    </div>
+
+    <h2>Kluczowe systemy i optymalizacje</h2>
     <ul>
-        <li>Używanie płaskiego renderowania dostępnego we frameworku do szybkiego rysowania mapy</li>
-        <li>Używanie podziału chunkowego dostępnego we frameworku do zmniejszenia obłożenia obliczeniowego na tylko małe części mapy</li>
-        <li>Wsparcie dla modowalności poprzez zdefiniowanie większości składowych w JSON</li>
-        <li>Wsparcie dla własnych tłumaczeń językowych poprzez zewnętrzne wczytywanie tłumaczeń</li>
-        <li>Pokazanie uniwersalności systemu GUI (Całe GUI gry jest oparte na frameworku)</li>
-        <li>Pathfinding postaci wywoływany w osobnym wątku w relatywnie bezpieczny sposób</li>
-        <li>Osobna scena menu głównego i gry pokazująca łatwość przełączania scen jaką oferuje framework</li>
-        <li>Możliwość odpalenia okna w wielu rozdzielczościach w tym w trybie pełnoekranowym, pokazuje to, że renderer dobrze radzi sobie ze skalowaniem okien</li>
-        <li>Bezpieczne zapisywanie całego stanu mapy, postaci, wydarzeń do pliku i późniejsze ich odczytywanie</li>
-        <li>Obsługa dźwięków środowiskowych mapy dzięki menadżerowi dźwięków</li>
-        <li>Dynamiczny system entity reagujący na cykl dnia i nocy</li>
-        <li>Dynamiczne środowisko w tym rośnięcie roślin, pojawianie się zwierząt</li>
+        <li><strong>Podział przestrzenny (Regiony / Chunki):</strong> mapa o rozmiarze 90 000 pól została podzielona na 400 niezależnych regionów (po 225 pól), co drastycznie ogranicza koszt przeszukiwania obiektów, kolizji i aktualizacji logiki wyłącznie do aktywnych obszarów.</li>
+        <li><strong>Asynchroniczny pathfinding (Weighted A*):</strong> zaimplementowany od zera, wielowątkowy system wyszukiwania ścieżek działający w tle bez blokowania głównej pętli gry. Zastosowanie ważonej heurystyki pozwala na wielokrotne przyspieszenie obliczeń przy akceptowalnym kompromisie optymalności trasy.</li>
+        <li><strong>Wydajne renderowanie i skalowanie:</strong> wykorzystanie trybu płaskiego (<code>FlatDraw</code>) do rysowania rozległej mapy kafelkowej oraz trybu uniwersalnego (<code>UPR</code>) dla obiektów z efektami (m.in. dynamiczne cienie i filtry koloru), z pełnym wsparciem dla różnych rozdzielczości i trybu pełnoekranowego.</li>
+        <li><strong>Dynamiczna symulacja świata:</strong> cykl dnia i nocy wpływający na zachowanie jednostek (ludzi, zombie i zwierząt), naturalny wzrost roślinności, system stref ograniczających ruch postaci oraz dźwięk przestrzenny 2D.</li>
+        <li><strong>Serializacja stanu gry:</strong> kompletny system zapisu i odczytu stanu całej mapy, postaci, zasobów oraz aktywnych wydarzeń do plików.</li>
     </ul>
 
-    <img src="Photos/zombia1.png" alt="Zombia Screen 1">
-    <img src="Photos/zombia2.png" alt="Zombia Screen 2">
-    <img src="Photos/zombia3.png" alt="Zombia Screen 3">
+    <h2>Architektura Data-Driven i interfejs</h2>
+    <ul>
+        <li><strong>Modowalność przez JSON:</strong> definicje większości encji gry — stworzeń, budynków, struktur oraz poleceń — są wczytywane z zewnętrznych plików <code>JSON</code>, co pozwala na rozbudowę gry bez rekompilacji kodu.</li>
+        <li><strong>Zewnętrzna lokalizacja:</strong> obsługa własnych tłumaczeń językowych ładowanych dynamicznie z plików konfiguracyjnych.</li>
+        <li><strong>Złożony interfejs użytkownika:</strong> całe GUI (menu główne, ustawienia, przypisywanie prac i harmonogramów, drzewko technologii oraz tryb debugowania) zostało zbudowane na warstwowym systemie UI z autorskiego frameworka.</li>
+    </ul>
+
+    <h2>Zrzuty ekranu</h2>
+    <div class="gallery">
+        <img src="Photos/zombia1.png" alt="Zombia — widok mapy i symulacji">
+        <img src="Photos/zombia2.png" alt="Zombia — interfejs zarządzania kolonią">
+        <img src="Photos/zombia3.png" alt="Zombia — rozgrywka">
+    </div>
 
 </div>
 

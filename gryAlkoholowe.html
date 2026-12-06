@@ -3,43 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Testy Alkoholowe - Gry</title>
+    <title>Testy Alkoholowe — Minigry (C++)</title>
     <style>
         body {
-            font-family: sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: #2c2c2c;
             color: antiquewhite;
             line-height: 1.6;
             margin: 0;
-            padding: 40px 10vw;
+            padding: 40px 8vw;
         }
         .container {
-            max-width: 1000px;
+            max-width: 960px;
             margin: 0 auto;
         }
-        h2 {
+        h1 {
             text-align: center;
-            font-size: 28px;
+            font-size: 34px;
             color: tomato;
-            margin-top: 60px;
-            margin-bottom: 30px;
-            border-bottom: 2px solid tomato;
-            padding-bottom: 10px;
-        }
-        h3 {
-            color: tomato;
-            margin-top: 40px;
-            font-size: 22px;
-        }
-        h4 {
-            color: #ff9e8a;
             margin-bottom: 10px;
         }
+        h2 {
+            font-size: 24px;
+            color: tomato;
+            margin-top: 50px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid tomato;
+            padding-bottom: 8px;
+        }
         p {
-            margin-bottom: 15px;
+            margin-bottom: 14px;
         }
         ul {
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             padding-left: 20px;
         }
         li {
@@ -48,11 +44,84 @@
         strong {
             color: white;
         }
-        img {
+        code {
+            background-color: #1e1e1e;
+            color: #ff9e8a;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.92em;
+        }
+        .links {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+        .links a {
+            color: tomato;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0 10px;
+        }
+        .links a:hover {
+            text-decoration: underline;
+        }
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        .badge {
+            background-color: #3a3a3a;
+            border: 1px solid tomato;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        .summary-box {
+            background-color: #363636;
+            border-left: 4px solid tomato;
+            padding: 18px 22px;
+            border-radius: 6px;
+            margin-bottom: 30px;
+        }
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin: 25px 0 35px;
+        }
+        .metric-card {
+            background-color: #363636;
+            padding: 18px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .metric-value {
+            font-size: 26px;
+            font-weight: bold;
+            color: tomato;
+            display: block;
+        }
+        .metric-label {
+            font-size: 14px;
+            color: #ddd;
+        }
+        .gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            margin-top: 20px;
+        }
+        .gallery img {
             max-width: 100%;
             height: auto;
             display: block;
-            margin: 30px auto;
+            margin: 0 auto;
             border-radius: 10px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.5);
         }
@@ -62,32 +131,63 @@
 
 <div class="container">
 
-    <h2>Testy Alkoholowe</h2>
+    <h1>Testy Alkoholowe</h1>
 
-    <div style="text-align: center; margin-bottom: 30px; font-size: 18px;">
-        Kod źródłowy: 
-        <a class="Github" href="https://github.com/Kubin2001/FatalVisionGogglesMiniGames" target="_blank" style="color: tomato; text-decoration: none; font-weight: bold; margin-left: 5px;">
-            <i class="fab fa-github"></i> GitHub
-        </a>
+    <div class="links">
+        <a href="https://github.com/Kubin2001/FatalVisionGogglesMiniGames" target="_blank">GitHub (Kod źródłowy)</a>
     </div>
 
-    <p>Zestaw sześciu minigier, z których każda testuje inny aspekt upojenia alkoholowego. Projekt powstał na bardzo starej wersji frameworku C++ sprzed pół roku. Był częścią jednego z pięciu wybranych projektów z prezentacji wyników projektu zespołowego na szóstym semestrze studiów pod nadzorem dr. hab. inż. Krzysztofa Małeckiego.</p>
+    <div class="badges">
+        <span class="badge">C++</span>
+        <span class="badge">SDL2</span>
+        <span class="badge">System Scen</span>
+        <span class="badge">Eksport CSV</span>
+        <span class="badge">Projekt zespołowy</span>
+    </div>
 
-    <h3>Dostępne minigry:</h3>
+    <div class="summary-box">
+        <p style="margin: 0;">
+            Zestaw sześciu minigier w <strong>C++</strong> badających zaburzenia psychomotoryczne (docelowo w alkogoglach lub narkogoglach), z automatycznym eksportem wyników do plików <code>.csv</code>. Projekt powstał na wczesnej wersji autorskiego frameworka i został wyróżniony jako jeden z <strong>3 wybranych projektów</strong> na prezentacji projektu zespołowego na VI semestrze studiów (pod nadzorem dr. hab. inż. Krzysztofa Małeckiego).
+        </p>
+    </div>
+
+    <div class="metrics">
+        <div class="metric-card">
+            <span class="metric-value">6 minigier</span>
+            <span class="metric-label">każda badająca inny aspekt reakcji, pamięci i koordynacji</span>
+        </div>
+        <div class="metric-card">
+            <span class="metric-value">TOP 3</span>
+            <span class="metric-label">wyróżnienie na prezentacji projektów zespołowych (VI semestr)</span>
+        </div>
+        <div class="metric-card">
+            <span class="metric-value">Eksport CSV</span>
+            <span class="metric-label">automatyczny zapis danych z rozgrywki do dalszej analizy</span>
+        </div>
+    </div>
+
+    <h2>Dostępne minigry</h2>
     <ul>
-        <li><strong>Test Precyzji:</strong> Polega ona na szybkim klikaniu w pojawiające się koła. Trwa przez 30 sekund, a każde koło znika po około 4 sekundach.</li>
-        <li><strong>Test Reakcji:</strong> W tej grze musimy kliknąć klawisz spacji, gdy dwa kwadraty jak najbardziej się pokrywają. Pojedyncza próba nie ma żadnych ograniczeń, tzn. możemy czekać na kliknięcie dowolną ilość czasu.</li>
-        <li><strong>Test Koncentracji:</strong> Kopia Flappy Bird. Użytkownik musi zebrać jak najwięcej punktów przelatując przez pomarańczowe prostokąty, jednocześnie nie dotykając fioletowych.</li>
-        <li><strong>Test Wzroku:</strong> Dokładnie to samo co w grze pierwszej, z tym że koła są ledwo widoczne i utrzymują się około 10 sekund.</li>
-        <li><strong>Test Pamięci:</strong> Gracz musi zapamiętać pojawiające się kształty, a następnie podać ich ilość w trzech polach w 5 rundach.</li>
-        <li><strong>Test Stresu:</strong> Gracz musi tak manewrować myszą, aby unikać coraz większej liczby pojawiających się przeszkód.</li>
+        <li><strong>Test Precyzji:</strong> szybkie klikanie pojawiających się na ekranie kół (czas rozgrywki: 30 s, czas życia obiektu: ok. 4 s).</li>
+        <li><strong>Test Reakcji:</strong> naciśnięcie spacji w momencie maksymalnego pokrycia się dwóch kwadratów (brak limitu czasu na pojedynczą próbę).</li>
+        <li><strong>Test Koncentracji:</strong> wariant gry typu <em>Flappy Bird</em> — zbieranie punktów przy przelocie przez pomarańczowe prostokąty i unikanie fioletowych przeszkód.</li>
+        <li><strong>Test Wzroku:</strong> mechanika analogiczna do Testu Precyzji, lecz z kołami o bardzo niskim kontraście, utrzymującymi się na ekranie przez ok. 10 s.</li>
+        <li><strong>Test Pamięci:</strong> zapamiętanie wyświetlonych kształtów i wpisanie ich liczby w trzech polach tekstowych w trakcie 5 rund.</li>
+        <li><strong>Test Stresu:</strong> manewrowanie kursorem myszy w celu unikania kolizji z rosnącą liczbą przeszkód.</li>
     </ul>
 
-    <p>Same wyniki są następnie zapisywane w formacie CSV do późniejszej analizy.</p>
+    <h2>Znaczenie architektoniczne</h2>
+    <ul>
+        <li><strong>System scen:</strong> obsługa 8 niezależnych ekranów (6 gier, menu główne, ekran podsumowania) wymusiła stworzenie menedżera scen zamiast monolitycznego zarządzania stanem.</li>
+        <li><strong>Separacja UI i zasobów:</strong> projekt zapoczątkował wydzielenie niezależnego modułu interfejsu użytkownika (<code>Label</code>, <code>ClickBox</code>, <code>TextBox</code>) oraz globalnych menedżerów zasobów z rekurencyjnym ładowaniem katalogów.</li>
+    </ul>
 
-    <img src="Photos/minigry1.png" alt="Testy Alkoholowe - Screen 1">
-    <img src="Photos/minigry2.png" alt="Testy Alkoholowe - Screen 2">
-    <img src="Photos/minigry3.png" alt="Testy Alkoholowe - Screen 3">
+    <h2>Zrzuty ekranu</h2>
+    <div class="gallery">
+        <img src="Photos/minigry1.png" alt="Testy Alkoholowe — Menu główne">
+        <img src="Photos/minigry2.png" alt="Testy Alkoholowe — Rozgrywka">
+        <img src="Photos/minigry3.png" alt="Testy Alkoholowe — Wyniki">
+    </div>
 
 </div>
 

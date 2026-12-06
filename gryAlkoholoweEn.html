@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fatal Vision Mini Games (C++)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #2c2c2c;
+            color: antiquewhite;
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 8vw;
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            font-size: 34px;
+            color: tomato;
+            margin-bottom: 10px;
+        }
+        h2 {
+            font-size: 24px;
+            color: tomato;
+            margin-top: 50px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid tomato;
+            padding-bottom: 8px;
+        }
+        p {
+            margin-bottom: 14px;
+        }
+        ul {
+            margin-bottom: 18px;
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        strong {
+            color: white;
+        }
+        code {
+            background-color: #1e1e1e;
+            color: #ff9e8a;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.92em;
+        }
+        .links {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+        .links a {
+            color: tomato;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0 10px;
+        }
+        .links a:hover {
+            text-decoration: underline;
+        }
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        .badge {
+            background-color: #3a3a3a;
+            border: 1px solid tomato;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        .summary-box {
+            background-color: #363636;
+            border-left: 4px solid tomato;
+            padding: 18px 22px;
+            border-radius: 6px;
+            margin-bottom: 30px;
+        }
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin: 25px 0 35px;
+        }
+        .metric-card {
+            background-color: #363636;
+            padding: 18px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .metric-value {
+            font-size: 26px;
+            font-weight: bold;
+            color: tomato;
+            display: block;
+        }
+        .metric-label {
+            font-size: 14px;
+            color: #ddd;
+        }
+        .gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            margin-top: 20px;
+        }
+        .gallery img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Fatal Vision Mini Games</h1>
+
+    <div class="links">
+        <a href="https://github.com/Kubin2001/FatalVisionGogglesMiniGames" target="_blank">GitHub (Source Code)</a>
+    </div>
+
+    <div class="badges">
+        <span class="badge">C++</span>
+        <span class="badge">SDL2</span>
+        <span class="badge">Scene System</span>
+        <span class="badge">CSV Export</span>
+        <span class="badge">Team Project</span>
+    </div>
+
+    <div class="summary-box">
+        <p style="margin: 0;">
+            A suite of six <strong>C++</strong> minigames measuring psychomotor impairment (designed for use with Fatal Vision alcohol/drug simulation goggles), featuring automatic <code>.csv</code> telemetry export. Built on an early version of the custom framework, it was selected among the <strong>top 3 team projects</strong> during the 6th-semester university showcase (supervised by dr hab. inż. Krzysztof Małecki).
+        </p>
+    </div>
+
+    <div class="metrics">
+        <div class="metric-card">
+            <span class="metric-value">6 Minigames</span>
+            <span class="metric-label">each testing a distinct aspect of reaction, memory, and coordination</span>
+        </div>
+        <div class="metric-card">
+            <span class="metric-value">TOP 3</span>
+            <span class="metric-label">selected at the 6th-semester team project showcase</span>
+        </div>
+        <div class="metric-card">
+            <span class="metric-value">CSV Export</span>
+            <span class="metric-label">automatic gameplay telemetry logging for post-session analysis</span>
+        </div>
+    </div>
+
+    <h2>Included Minigames</h2>
+    <ul>
+        <li><strong>Precision Test:</strong> rapidly clicking circles appearing on screen (30-second session, ~4-second target lifetime).</li>
+        <li><strong>Reaction Test:</strong> pressing the spacebar at the exact moment two moving squares overlap the most (no time limit per attempt).</li>
+        <li><strong>Concentration Test:</strong> a <em>Flappy Bird</em>-style game — scoring points by flying through orange rectangles while avoiding purple obstacles.</li>
+        <li><strong>Vision Test:</strong> same mechanics as the Precision Test, but with low-contrast, barely visible targets lasting ~10 seconds.</li>
+        <li><strong>Memory Test:</strong> memorizing displayed shapes and entering their counts into three text fields across 5 rounds.</li>
+        <li><strong>Stress Test:</strong> maneuvering the mouse cursor to avoid collisions with an increasing number of obstacles.</li>
+    </ul>
+
+    <h2>Architectural Impact</h2>
+    <ul>
+        <li><strong>Scene Management:</strong> handling 8 independent screens (6 games, main menu, and summary screen) drove the creation of a dedicated scene manager instead of monolithic state switching.</li>
+        <li><strong>UI &amp; Resource Decoupling:</strong> initiated the separation of a standalone UI module (<code>Label</code>, <code>ClickBox</code>, <code>TextBox</code>) and global resource managers with recursive directory loading.</li>
+    </ul>
+
+    <h2>Screenshots</h2>
+    <div class="gallery">
+        <img src="Photos/minigry1.png" alt="Fatal Vision Mini Games — Main Menu">
+        <img src="Photos/minigry2.png" alt="Fatal Vision Mini Games — Gameplay">
+        <img src="Photos/minigry3.png" alt="Fatal Vision Mini Games — Results">
+    </div>
+
+</div>
+
+</body>
+</html>
